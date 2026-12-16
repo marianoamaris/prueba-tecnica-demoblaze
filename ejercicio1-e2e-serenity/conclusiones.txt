@@ -1,0 +1,60 @@
+EJERCICIO 1 - CONCLUSIONES Y HALLAZGOS
+======================================
+
+RESULTADO DE LA EJECUCIÓN
+-------------------------
+[PENDIENTE: completar con el resultado de mvn clean verify]
+
+
+HALLAZGOS SOBRE LA APLICACIÓN (DEMOBLAZE)
+-----------------------------------------
+1. [DEFECTO] Fecha incorrecta en el comprobante de compra.
+   La confirmación muestra la fecha con el mes corrido uno hacia atrás.
+   Ejecución del 16/12/2026 -> el comprobante dice "Date: 16/11/2026".
+   Causa probable: el frontend usa Date.getMonth() de JavaScript, que cuenta los meses desde 0,
+   sin sumarle 1. Severidad: media (dato incorrecto en un documento que ve el cliente).
+
+2. [DEFECTO] El formulario de compra no valida el formato de los datos.
+   Solo exige que "Name" y "Credit card" no estén vacíos (alerta "Please fill out Name and
+   Creditcard."). Se aceptó una compra con tarjeta "abc", mes "99", año "texto" y país/ciudad
+   vacíos, y se generó un comprobante válido. No se validan la longitud de la tarjeta, el algoritmo
+   de Luhn, la vigencia (mes/año) ni los campos de dirección.
+
+3. [OBSERVACIÓN] La confirmación de "Add to cart" es un alert() nativo del navegador que
+   aparece de forma asíncrona (después de la llamada AJAX). Si no se acepta, bloquea cualquier
+   otra interacción. Para la automatización se creó la interacción AceptarAlerta, que espera la
+   alerta (hasta 15 s), valida el texto "Product added" y la acepta. Para el usuario final un
+   alert() es una experiencia pobre comparado con una notificación no bloqueante.
+
+4. [OBSERVACIÓN] El carrito y los productos se cargan por AJAX después de que la página
+   termina de cargar. Sin esperas explícitas la prueba es inestable (lee un carrito vacío o un
+   total en blanco). Se agregó EsperarFilasDelCarrito, que espera la cantidad de filas esperada
+   y que el total esté pintado.
+
+5. [OK] Los precios del detalle del producto, del carrito y del comprobante son consistentes:
+   Samsung galaxy s6 = 360, Nokia lumia 1520 = 820, total = 1180 USD.
+
+6. [OK] Después de finalizar la compra el carrito queda vacío.
+
+7. [OBSERVACIÓN] El carrito se asocia a una cookie del navegador (usuario anónimo). Cada
+   ejecución abre un navegador limpio, así que la prueba siempre arranca con el carrito vacío y
+   no depende de ejecuciones anteriores.
+
+
+DECISIONES TÉCNICAS
+-------------------
+- Serenity BDD + Cucumber, con el escenario en Gherkin en español para que negocio lo pueda leer.
+- Patrón Screenplay: Tasks (qué hace el usuario), Interactions (acciones técnicas puntuales),
+  Questions (qué se valida) y Targets (localizadores) separados. Así, si cambia un selector, se
+  toca una sola clase.
+- Nada de esperas fijas (Thread.sleep): todo se sincroniza con esperas explícitas.
+- Los precios no están quemados en el código: se leen en la página de cada producto, se guardan
+  en la memoria del actor y se comparan con el carrito y con el comprobante.
+- Los datos del formulario y los productos se parametrizan desde el .feature.
+- El reporte de Serenity incluye capturas de cada paso, los productos del carrito y el
+  comprobante como evidencia.
+
+
+CONCLUSIÓN
+----------
+[PENDIENTE]

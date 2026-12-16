@@ -1,0 +1,76 @@
+EJERCICIO 2 - CONCLUSIONES Y HALLAZGOS
+======================================
+
+ENTRADAS IDENTIFICADAS
+----------------------
+Ambos servicios reciben un POST con cuerpo JSON:
+  { "username": "<texto>", "password": "<password codificado en Base64>" }
+El password viaja codificado en Base64 porque así lo hace el frontend (btoa) antes de enviarlo.
+
+
+SALIDAS CAPTURADAS
+------------------
+[PENDIENTE: confirmar con la ejecución de Karate; esto es lo observado en la exploración manual]
+
+ # | Caso                                  | HTTP | Respuesta
+---+---------------------------------------+------+------------------------------------------------
+ 1 | Signup - usuario nuevo                | 200  | ""   (string vacío)
+ 2 | Signup - usuario ya existente         | 200  | {"errorMessage":"This user already exist."}
+ 3 | Login - usuario y password correctos  | 200  | "Auth_token: <token>"
+ 4 | Login - password incorrecto           | 200  | {"errorMessage":"Wrong password."}
+ 5 | Login - usuario inexistente           | 200  | {"errorMessage":"User does not exist."}
+ 6 | Login - usuario y password incorrectos| 200  | {"errorMessage":"User does not exist."}
+ 7 | Login - password correcto sin Base64  | 200  | {"errorMessage":"Wrong password."}
+
+Las entradas y salidas exactas de cada caso quedan en reportes/ejercicio2-karate/evidencias/.
+
+
+HALLAZGOS
+---------
+1. [DEFECTO] Mal uso de los códigos de estado HTTP.
+   Todas las respuestas son 200 OK, incluso los errores. Lo esperado sería:
+     - Signup exitoso            -> 201 Created
+     - Usuario ya existente      -> 409 Conflict
+     - Credenciales inválidas    -> 401 Unauthorized
+   Un cliente no puede saber si la operación falló sin leer el cuerpo.
+
+2. [DEFECTO] Formato de respuesta inconsistente.
+   El éxito devuelve un string JSON ("" o "Auth_token: ...") y el error devuelve un objeto
+   {"errorMessage": ...}. Lo recomendable es un contrato único, por ejemplo
+   {"token": "..."} / {"error": "..."}.
+
+3. [SEGURIDAD] El token de sesión es predecible.
+   El Auth_token es solo base64(username + número). Ejemplo observado:
+   decode("cWFfcHJvYmVfMTc5NzQyNzYzNjE3OTgwMjc=") = "qa_probe_17974276361798027".
+   No es un token firmado ni aleatorio, así que se puede adivinar o falsificar.
+
+4. [SEGURIDAD] Enumeración de usuarios.
+   El login responde distinto cuando el usuario no existe ("User does not exist.") y cuando
+   el password está mal ("Wrong password."). Eso le permite a un atacante averiguar qué usuarios
+   existen. Lo recomendable es un mensaje genérico ("Usuario o contraseña inválidos").
+
+5. [SEGURIDAD] Base64 no es cifrado.
+   Codificar el password en Base64 no lo protege: se decodifica trivialmente. La protección real
+   es HTTPS (que sí se usa). Base64 solo da una falsa sensación de seguridad.
+
+6. [OBSERVACIÓN] El servicio no normaliza el password: si se envía el password correcto en
+   texto plano (sin Base64) responde "Wrong password.". Cualquier cliente debe replicar
+   exactamente la codificación del frontend.
+
+[PENDIENTE: validaciones adicionales que aparezcan en la ejecución]
+
+
+DECISIONES TÉCNICAS
+-------------------
+- Karate, con un feature por servicio y tags por caso (@signup-nuevo, @login-incorrecto, ...).
+- Cada ejecución crea un usuario único (timestamp + aleatorio), así que las pruebas son
+  repetibles e independientes de los datos.
+- La precondición de login (crear el usuario) se hace con callonce de un feature helper marcado
+  @ignore, para no repetir código.
+- Los casos de login incorrecto son un Scenario Outline con 4 variantes.
+- Cada caso escribe un JSON de evidencia con su entrada, el status y la salida.
+
+
+CONCLUSIÓN
+----------
+[PENDIENTE]
