@@ -1,10 +1,11 @@
 # language: es
+@compra
 Característica: Compra de productos en Demoblaze
   Como cliente de la tienda online Demoblaze
   Quiero agregar productos al carrito y pagarlos
   Para completar una compra de principio a fin
 
-  @e2e @compra
+  @e2e @camino-feliz
   Escenario: Compra exitosa de dos productos
     Dado que el cliente abre la tienda Demoblaze
     Cuando agrega los siguientes productos al carrito

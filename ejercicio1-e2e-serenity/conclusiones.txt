@@ -3,8 +3,22 @@ EJERCICIO 1 - CONCLUSIONES Y HALLAZGOS
 
 RESULTADO DE LA EJECUCIÓN
 -------------------------
-Ejecución del 16/12/2026 con mvn clean verify (Chrome headless):
-  1 escenario, 9 pasos, 1 aprobado, 0 fallidos. Duración de la prueba: ~25 s.
+Ejecución del 16/12/2026, suite "todos" (./ejecutar.sh headless todos, Chrome headless):
+  6 casos: 4 aprobados y 2 fallidos. Los 2 fallidos son los escenarios @defecto, que fallan a
+  propósito porque demoblaze tiene esos defectos.
+
+  Caso                                                      Tags                      Resultado
+  -------------------------------------------------------   -----------------------   ---------
+  Compra exitosa de dos productos                           @camino-feliz             PASA
+  No se permite comprar sin nombre ni tarjeta               @campos-obligatorios      PASA
+  No se permite comprar sin nombre                          @campos-obligatorios      PASA
+  No se permite comprar sin tarjeta de crédito              @campos-obligatorios      PASA
+  No se permite comprar con datos de tarjeta inválidos      @defecto                  FALLA (defecto 2)
+  El comprobante muestra la fecha del día de la compra      @defecto                  FALLA (defecto 1)
+
+  La suite por defecto (sin @defecto) pasa completa: 4 de 4.
+
+DETALLE DEL CAMINO FELIZ (lo que pide el enunciado): 9 pasos, todos aprobados.
 
   ✔ Dado que el cliente abre la tienda Demoblaze
   ✔ Cuando agrega los siguientes productos al carrito (Samsung galaxy s6, Nokia lumia 1520)
@@ -32,12 +46,21 @@ HALLAZGOS SOBRE LA APLICACIÓN (DEMOBLAZE)
    prueba manual como en la automatizada).
    Causa probable: el frontend usa Date.getMonth() de JavaScript, que cuenta los meses desde 0,
    sin sumarle 1. Severidad: media (dato incorrecto en un documento que ve el cliente).
+   Automatizado en: "El comprobante muestra la fecha del día de la compra" (@defecto).
+   Resultado: expected "16/12/2026" but was "16/11/2026".
 
 2. [DEFECTO] El formulario de compra no valida el formato de los datos.
    Solo exige que "Name" y "Credit card" no estén vacíos (alerta "Please fill out Name and
    Creditcard."). Se aceptó una compra con tarjeta "abc", mes "99", año "texto" y país/ciudad
    vacíos, y se generó un comprobante válido. No se validan la longitud de la tarjeta, el algoritmo
-   de Luhn, la vigencia (mes/año) ni los campos de dirección.
+   de Luhn, la vigencia (mes/año) ni los campos de dirección. Severidad: alta en un comercio real
+   (se registran órdenes con datos de pago imposibles).
+   Automatizado en: "No se permite comprar con datos de tarjeta inválidos" (@defecto).
+   Resultado: "Se esperaba que la compra fuera rechazada, pero se generó una orden".
+
+2b. [OK] La validación de campos obligatorios sí funciona: sin nombre, sin tarjeta o sin ninguno
+   de los dos, se muestra la alerta "Please fill out Name and Creditcard." y no se genera la
+   orden (3 casos @campos-obligatorios, todos pasan).
 
 3. [OBSERVACIÓN] La confirmación de "Add to cart" es un alert() nativo del navegador que
    aparece de forma asíncrona (después de la llamada AJAX). Si no se acepta, bloquea cualquier
@@ -72,6 +95,13 @@ DECISIONES TÉCNICAS
 - Los datos del formulario y los productos se parametrizan desde el .feature.
 - El reporte de Serenity incluye capturas de cada paso, los productos del carrito y el
   comprobante como evidencia.
+- Los defectos conocidos se automatizaron validando el comportamiento ESPERADO (no el actual),
+  con el tag @defecto. Por defecto se excluyen (junit-platform.properties: not @defecto) para
+  que el pipeline siga en verde mientras el defecto existe. En CI corren en un job aparte con
+  continue-on-error, que queda en rojo para que el defecto se vea. Cuando demoblaze lo corrija,
+  ese escenario pasará solo y se le podrá quitar el tag.
+- Los casos de campos obligatorios usan un Esquema del escenario con 3 ejemplos y reutilizan
+  las mismas tareas del camino feliz (Screenplay), sin duplicar código.
 
 
 CONCLUSIÓN
@@ -83,8 +113,9 @@ tarjeta y el nombre correctos.
 Se encontraron dos defectos que no bloquean el flujo pero sí afectan la calidad:
   - la fecha del comprobante sale con el mes errado;
   - el formulario de pago no valida los datos.
-Ninguno de los dos hace fallar esta prueba, porque el alcance pedido es el camino feliz. Se dejan
-documentados para crear casos negativos más adelante.
+Los dos quedaron automatizados como escenarios @defecto, que fallan mientras el defecto exista.
+Se ejecutan aparte para no bloquear el pipeline. La validación de campos obligatorios sí
+funciona correctamente.
 
 La prueba es estable porque se sincroniza con esperas explícitas (alertas asíncronas y carga AJAX
 del carrito). Además, el patrón Screenplay deja reutilizables las tareas (AgregarAlCarrito,

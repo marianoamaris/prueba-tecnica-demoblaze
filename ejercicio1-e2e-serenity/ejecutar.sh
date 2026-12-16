@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
-# Ejecuta la prueba E2E de compra y genera el reporte de Serenity.
-#   ./ejecutar.sh            -> con el navegador visible
-#   ./ejecutar.sh headless   -> sin interfaz gráfica (servidores / CI)
+# Ejecuta las pruebas E2E de demoblaze y genera el reporte de Serenity.
+#
+#   ./ejecutar.sh [headless] [suite]
+#
+#   headless   sin interfaz gráfica (servidores / CI). Si se omite, se ve el navegador.
+#   suite      (opcional) qué escenarios ejecutar:
+#                (vacío)    camino feliz + validaciones (sin defectos conocidos)  [por defecto]
+#                defectos   solo los escenarios @defecto (hoy FALLAN a propósito)
+#                todos      todo, incluidos los defectos
+#                @tag       cualquier expresión de tags de Cucumber, p. ej. "@camino-feliz"
+#
+# Ejemplos:  ./ejecutar.sh            ./ejecutar.sh headless            ./ejecutar.sh headless todos
 set -uo pipefail
 cd "$(dirname "$0")"
 
@@ -9,10 +18,18 @@ command -v java >/dev/null || { echo "ERROR: Java no está instalado o no está 
 command -v mvn  >/dev/null || { echo "ERROR: Maven no está instalado o no está en el PATH"; exit 1; }
 
 HEADLESS=false
-[[ "${1:-}" == "headless" ]] && HEADLESS=true
+TAGS="not @defecto"
+for arg in "$@"; do
+  case "$arg" in
+    headless) HEADLESS=true ;;
+    defectos) TAGS="@defecto" ;;
+    todos)    TAGS="@compra or @validaciones" ;;
+    *)        TAGS="$arg" ;;
+  esac
+done
 
-echo ">> Ejecutando prueba E2E (headless=$HEADLESS)..."
-mvn -B clean verify -Dheadless.mode="$HEADLESS"
+echo ">> Ejecutando pruebas E2E (headless=$HEADLESS, tags=\"$TAGS\")..."
+mvn -B clean verify -Dheadless.mode="$HEADLESS" -Dcucumber.filter.tags="$TAGS"
 RC=$?
 
 echo

@@ -20,13 +20,38 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - name: Ejecutar prueba E2E (Chrome headless)
+      - name: Ejecutar camino feliz y validaciones (Chrome headless)
         run: ./ejecutar.sh headless
       - name: Publicar reporte de Serenity
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: reporte-serenity
+          path: ejercicio1-e2e-serenity/target/site/serenity
+
+  defectos-conocidos:
+    name: Ejercicio 1 - Defectos conocidos (fallan a propósito)
+    runs-on: ubuntu-latest
+    # Estos escenarios validan el comportamiento esperado y hoy fallan por defectos de demoblaze.
+    # continue-on-error evita que tumben el pipeline; el job queda marcado para que se vea el defecto.
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: ejercicio1-e2e-serenity
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Ejecutar escenarios @defecto
+        run: ./ejecutar.sh headless defectos
+      - name: Publicar reporte de defectos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-serenity-defectos
           path: ejercicio1-e2e-serenity/target/site/serenity
 
   api-karate:

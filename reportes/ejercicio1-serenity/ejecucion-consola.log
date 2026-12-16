@@ -1,3 +1,4 @@
+>> Ejecutando pruebas E2E (headless=true, tags="@compra or @validaciones")...
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] ---------------< com.demoblaze:ejercicio1-e2e-serenity >----------------
@@ -15,11 +16,11 @@
 [INFO] No sources to compile
 [INFO] 
 [INFO] --- resources:3.4.0:testResources (default-testResources) @ ejercicio1-e2e-serenity ---
-[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
 [INFO] 
 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ejercicio1-e2e-serenity ---
 [INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 19 source files with javac [debug release 17] to target/test-classes
+[INFO] Compiling 22 source files with javac [debug release 17] to target/test-classes
 [INFO] 
 [INFO] --- surefire:3.5.2:test (default-test) @ ejercicio1-e2e-serenity ---
 [INFO] Tests are skipped.
@@ -34,7 +35,7 @@
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-Dec 16, 2026 11:41:24 AM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+Dec 16, 2026 11:59:29 AM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
 WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead (via @Suite com.demoblaze.e2e.runners.CucumberTestSuite).
@@ -43,9 +44,9 @@ SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
 
-@e2e @compra
-Escenario: Compra exitosa de dos productos                                     # classpath:features/compra/compra_productos.feature:8
-Dec 16, 2026 11:41:39 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+@compra @e2e @camino-feliz
+Escenario: Compra exitosa de dos productos                                     # classpath:features/compra/compra_productos.feature:9
+Dec 16, 2026 11:59:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
 WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
   ✔ Dado que el cliente abre la tienda Demoblaze                               # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
   ✔ Cuando agrega los siguientes productos al carrito                          # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
@@ -60,19 +61,114 @@ WARNING: Unable to find an exact match for CDP version 159, returning the closes
   ✔ Y finaliza la compra                                                       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.finalizaLaCompra()
   ✔ Entonces ve el mensaje de confirmación "Thank you for your purchase!"      # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.veElMensajeDeConfirmacion(java.lang.String)
   ✔ Y el comprobante muestra el monto total, la tarjeta y el nombre ingresados # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.elComprobanteEsCorrecto()
-Dec 16, 2026 11:41:49 AM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+
+@validaciones @negativo @campos-obligatorios
+Esquema del escenario: No se permite comprar sin nombre ni tarjeta               # classpath:features/compra/validaciones_formulario.feature:22
+Dec 16, 2026 11:59:41 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
+  ✔ Dado que el cliente abre la tienda Demoblaze                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
+  ✔ Y agrega los siguientes productos al carrito                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
+      | Samsung galaxy s6 |
+  ✔ Y visualiza el carrito                                                       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.visualizaElCarrito()
+  ✔ Cuando intenta comprar con nombre "" y tarjeta ""                            # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.intentaComprarCon(java.lang.String,java.lang.String)
+  ✔ Entonces el sistema muestra la alerta "Please fill out Name and Creditcard." # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elSistemaMuestraLaAlerta(java.lang.String)
+  ✔ Y la compra no se completa                                                   # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta()
+
+@validaciones @negativo @campos-obligatorios
+Esquema del escenario: No se permite comprar sin nombre                          # classpath:features/compra/validaciones_formulario.feature:23
+Dec 16, 2026 11:59:52 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
+  ✔ Dado que el cliente abre la tienda Demoblaze                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
+  ✔ Y agrega los siguientes productos al carrito                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
+      | Samsung galaxy s6 |
+  ✔ Y visualiza el carrito                                                       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.visualizaElCarrito()
+  ✔ Cuando intenta comprar con nombre "" y tarjeta "4111111111111111"            # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.intentaComprarCon(java.lang.String,java.lang.String)
+  ✔ Entonces el sistema muestra la alerta "Please fill out Name and Creditcard." # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elSistemaMuestraLaAlerta(java.lang.String)
+  ✔ Y la compra no se completa                                                   # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta()
+
+@validaciones @negativo @campos-obligatorios
+Esquema del escenario: No se permite comprar sin tarjeta de crédito              # classpath:features/compra/validaciones_formulario.feature:24
+Dec 16, 2026 12:00:07 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
+  ✔ Dado que el cliente abre la tienda Demoblaze                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
+  ✔ Y agrega los siguientes productos al carrito                                 # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
+      | Samsung galaxy s6 |
+  ✔ Y visualiza el carrito                                                       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.visualizaElCarrito()
+  ✔ Cuando intenta comprar con nombre "Juan Perez" y tarjeta ""                  # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.intentaComprarCon(java.lang.String,java.lang.String)
+  ✔ Entonces el sistema muestra la alerta "Please fill out Name and Creditcard." # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elSistemaMuestraLaAlerta(java.lang.String)
+  ✔ Y la compra no se completa                                                   # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta()
+
+@validaciones @negativo @defecto
+Escenario: No se permite comprar con datos de tarjeta inválidos # classpath:features/compra/validaciones_formulario.feature:29
+Dec 16, 2026 12:00:20 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
+  ✔ Dado que el cliente abre la tienda Demoblaze                # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
+  ✔ Y agrega los siguientes productos al carrito                # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
+      | Samsung galaxy s6 |
+  ✔ Y visualiza el carrito                                      # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.visualizaElCarrito()
+  ✔ Cuando completa el formulario de compra con los datos       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.completaElFormulario(java.util.List)
+      | nombre     | pais     | ciudad   | tarjeta | mes | anio  |
+      | Juan Perez | Colombia | Medellin | abc     | 99  | texto |
+  ✔ Y intenta finalizar la compra                               # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.intentaFinalizarLaCompra()
+  ✘ Entonces la compra no se completa                           # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta()
+        org.opentest4j.AssertionFailedError: [Se esperaba que la compra fuera rechazada, pero se generó una orden] 
+        Expecting value to be false but was true
+        	at com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta(ValidacionesStepDefinitions.java:50)
+        	at ✽.la compra no se completa(classpath:features/compra/validaciones_formulario.feature:34)
+
+@validaciones @defecto
+Escenario: El comprobante muestra la fecha del día de la compra # classpath:features/compra/validaciones_formulario.feature:37
+Dec 16, 2026 12:00:28 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 159, returning the closest version; found: 158; Please update to a Selenium version that supports CDP version 159
+  ✔ Dado que el cliente abre la tienda Demoblaze                # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.abreLaTienda()
+  ✔ Y agrega los siguientes productos al carrito                # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)
+      | Samsung galaxy s6 |
+  ✔ Y visualiza el carrito                                      # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.visualizaElCarrito()
+  ✔ Cuando completa el formulario de compra con los datos       # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.completaElFormulario(java.util.List)
+      | nombre     | pais     | ciudad   | tarjeta          | mes | anio |
+      | Juan Perez | Colombia | Medellin | 4111111111111111 | 12  | 2027 |
+  ✔ Y finaliza la compra                                        # com.demoblaze.e2e.stepdefinitions.CompraStepDefinitions.finalizaLaCompra()
+  ✘ Entonces el comprobante muestra la fecha de hoy             # com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elComprobanteMuestraLaFechaDeHoy()
+        org.opentest4j.AssertionFailedError: [Fecha del comprobante] 
+        expected: "16/12/2026"
+         but was: "16/11/2026"
+        	at com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elComprobanteMuestraLaFechaDeHoy(ValidacionesStepDefinitions.java:61)
+        	at ✽.el comprobante muestra la fecha de hoy(classpath:features/compra/validaciones_formulario.feature:42)
+Dec 16, 2026 12:00:36 PM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
 WARNING: TestEngine with ID 'cucumber' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.76 s -- in com.demoblaze.e2e.runners.CucumberTestSuite
-Dec 16, 2026 11:41:49 AM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 66.99 s <<< FAILURE! -- in com.demoblaze.e2e.runners.CucumberTestSuite
+[ERROR] Validaciones del formulario de compra en Demoblaze.No se permite comprar con datos de tarjeta inválidos -- Time elapsed: 8.170 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[Se esperaba que la compra fuera rechazada, pero se generó una orden] 
+Expecting value to be false but was true
+	at com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.laCompraNoSeCompleta(ValidacionesStepDefinitions.java:50)
+	at ✽.la compra no se completa(classpath:features/compra/validaciones_formulario.feature:34)
+
+[ERROR] Validaciones del formulario de compra en Demoblaze.El comprobante muestra la fecha del día de la compra -- Time elapsed: 8.915 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[Fecha del comprobante] 
+expected: "16/12/2026"
+ but was: "16/11/2026"
+	at com.demoblaze.e2e.stepdefinitions.ValidacionesStepDefinitions.elComprobanteMuestraLaFechaDeHoy(ValidacionesStepDefinitions.java:61)
+	at ✽.el comprobante muestra la fecha de hoy(classpath:features/compra/validaciones_formulario.feature:42)
+
+Dec 16, 2026 12:00:36 PM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
 WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
 
 (1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package. Use the package selector with 'features' instead (via @Suite com.demoblaze.e2e.runners.CucumberTestSuite).
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[ERROR] Failures: 
+[ERROR]   [Fecha del comprobante] 
+expected: "16/12/2026"
+ but was: "16/11/2026"
+[ERROR]   [Se esperaba que la compra fuera rechazada, pero se generó una orden] 
+Expecting value to be false but was true
+[INFO] 
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- serenity:5.4.3:aggregate (serenity-reports) @ ejercicio1-e2e-serenity ---
@@ -86,10 +182,33 @@ WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical is
 | REPORT:      file://<repo>/ejercicio1-e2e-serenity/target/site/serenity/18b675db2c1d9f9a136bb78be305bebfe19ddde6f8dc7006a111061568e77627.html
 ----------------------------------------------
 [INFO] 
+-------------------------------------------------------------------
+| TEST NAME:   No se permite comprar con datos de tarjeta inválidos
+| RESULT:      Failing
+| REQUIREMENT: Validaciones del formulario de compra en Demoblaze
+| REPORT:      file://<repo>/ejercicio1-e2e-serenity/target/site/serenity/0c97f9bdf235d13cbb47a0cc2538d4accc426163199c8db5727caa926a9304be.html
+-------------------------------------------------------------------
+[INFO] 
+-------------------------------------------------------------------
+| TEST NAME:   El comprobante muestra la fecha del día de la compra
+| RESULT:      Failing
+| REQUIREMENT: Validaciones del formulario de compra en Demoblaze
+| REPORT:      file://<repo>/ejercicio1-e2e-serenity/target/site/serenity/41590dddf981d21e9b2a62f6a735ad7c43f71712efedbcacb8b6b4bf29b3e24d.html
+-------------------------------------------------------------------
+[INFO] 
+-----------------------------------------------
+| TEST NAME:   No se permite comprar sin <caso>
+| RESULT:      Passing
+| REQUIREMENT: Validaciones del formulario de compra en Demoblaze
+| REPORT:      file://<repo>/ejercicio1-e2e-serenity/target/site/serenity/71983b2d6cd6e50a57d6a76942a3f29a5d40fc1e76c7972e7dae83d0c12ad4f6.html
+-----------------------------------------------
+[INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] Serenity BDD Test Results
 [INFO]   - Report guide: https://serenity-bdd.github.io
-[INFO]   - Results: 1 tests | 1 passed | 0 failed | 0 errors | 0 compromised | 0 pending | 0 aborted | 0 ignored
+[INFO]   - Results: 6 tests | 4 passed | 2 failed | 0 errors | 0 compromised | 0 pending | 0 aborted | 0 ignored
+[INFO]   - Issues detected:
+[INFO]     - Failed      : 2
 [INFO] ------------------------------------------------------------------------
 [INFO] 
 [INFO] Generating Serenity BDD Reports
@@ -98,7 +217,7 @@ WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical is
 [INFO]   ✓ Result reports
 [INFO]   ✓ Error reports
 [INFO] 
-[INFO] Reports generated in 872 ms
+[INFO] Reports generated in 1.1 secs
 [INFO] 
 [INFO] 📊 Interactive Report: file://<repo>/ejercicio1-e2e-serenity/target/site/serenity/index.html
 [WARNING] No report found on classpath with name single-page-html
@@ -109,8 +228,22 @@ WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical is
 [INFO] --- failsafe:3.5.2:verify (default) @ ejercicio1-e2e-serenity ---
 [WARNING]  Parameter 'encoding' (user property 'encoding') is deprecated: since of 2.20.1
 [INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESS
+[INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  28.869 s
-[INFO] Finished at: 2026-12-16T11:41:50-05:00
+[INFO] Total time:  01:11 min
+[INFO] Finished at: 2026-12-16T12:00:38-05:00
 [INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.2:verify (default) on project ejercicio1-e2e-serenity: There are test failures.
+[ERROR] 
+[ERROR] See <repo>/ejercicio1-e2e-serenity/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+>> Reporte: <repo>/ejercicio1-e2e-serenity/target/site/serenity/index.html
+>> RESULTADO: CON FALLOS (código 1)

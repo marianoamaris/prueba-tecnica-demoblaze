@@ -1,9 +1,9 @@
-Serenity report generated 16-12-2026 11:41:50
+Serenity report generated 16-12-2026 12:00:38
 
-Number of scenarios:  1
-Number of test cases: 1
-Passed:               1
-Failed:               0
+Number of scenarios:  4
+Number of test cases: 6
+Passed:               2
+Failed:               2
 Failed with errors:   0
 Compromised:          0
 Pending:              0

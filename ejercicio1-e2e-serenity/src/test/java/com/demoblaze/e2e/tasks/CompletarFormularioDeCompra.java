@@ -5,7 +5,10 @@ import com.demoblaze.e2e.userinterface.CartPage;
 import com.demoblaze.e2e.userinterface.OrderModal;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.actions.Clear;
+import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.waits.WaitUntil;
@@ -31,12 +34,19 @@ public class CompletarFormularioDeCompra implements Task {
         actor.attemptsTo(
                 Click.on(CartPage.BOTON_PLACE_ORDER),
                 WaitUntil.the(OrderModal.NOMBRE, isVisible()).forNoMoreThan(10).seconds(),
-                Enter.theValue(datos.nombre()).into(OrderModal.NOMBRE),
-                Enter.theValue(datos.pais()).into(OrderModal.PAIS),
-                Enter.theValue(datos.ciudad()).into(OrderModal.CIUDAD),
-                Enter.theValue(datos.tarjeta()).into(OrderModal.TARJETA),
-                Enter.theValue(datos.mes()).into(OrderModal.MES),
-                Enter.theValue(datos.anio()).into(OrderModal.ANIO)
+                diligenciar(OrderModal.NOMBRE, datos.nombre()),
+                diligenciar(OrderModal.PAIS, datos.pais()),
+                diligenciar(OrderModal.CIUDAD, datos.ciudad()),
+                diligenciar(OrderModal.TARJETA, datos.tarjeta()),
+                diligenciar(OrderModal.MES, datos.mes()),
+                diligenciar(OrderModal.ANIO, datos.anio())
         );
+    }
+
+    /** Los campos vacíos se dejan en blanco (útil para los casos negativos). */
+    private static Performable diligenciar(Target campo, String valor) {
+        return (valor == null || valor.isEmpty())
+                ? Clear.field(campo)
+                : Enter.theValue(valor).into(campo);
     }
 }
