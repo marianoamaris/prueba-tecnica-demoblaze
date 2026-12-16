@@ -36,7 +36,13 @@ Casos automatizados:
        git clone https://github.com/marianoamaris/prueba-tecnica-demoblaze.git
        cd prueba-tecnica-demoblaze/ejercicio2-api-karate
 
-  b) Ejecutar todos los casos:
+  b) OPCIÓN RÁPIDA - con el script incluido:
+       macOS / Linux:   ./ejecutar.sh             (todos los casos)
+                        ./ejecutar.sh @signup     (solo un tag)
+       Windows:         ejecutar.bat
+                        ejecutar.bat @login
+
+     O directamente con Maven, todos los casos:
        mvn clean test
 
   c) Ejecutar solo un grupo de casos por tag:
@@ -48,6 +54,11 @@ Casos automatizados:
 
   Cada ejecución crea un usuario nuevo (qa_karate_<timestamp>_<aleatorio>), así que las pruebas
   se pueden repetir las veces que se quiera sin limpiar datos.
+
+
+  e) Integración continua: el workflow .github/workflows/pruebas.yml ejecuta estos casos en
+     GitHub Actions en cada push. El reporte y las evidencias quedan como artefacto
+     "reporte-karate".
 
 
 3. REPORTES Y EVIDENCIAS

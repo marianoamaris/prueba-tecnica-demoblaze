@@ -1,5 +1,7 @@
 # Prueba técnica QA Automation: Demoblaze
 
+[![Pruebas automatizadas](https://github.com/marianoamaris/prueba-tecnica-demoblaze/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marianoamaris/prueba-tecnica-demoblaze/actions/workflows/pruebas.yml)
+
 | Carpeta | Ejercicio | Herramienta |
 |---|---|---|
 | [`ejercicio1-e2e-serenity`](ejercicio1-e2e-serenity) | E2E del flujo de compra en https://www.demoblaze.com/ | Serenity BDD + Screenplay + Cucumber |
@@ -13,6 +15,8 @@ Cada ejercicio tiene su propio `readme.txt` (pasos de ejecución) y `conclusione
 Requisitos: Java 17+, Maven 3.8+ y Google Chrome (solo para el ejercicio 1).
 
 ```bash
-cd ejercicio1-e2e-serenity && mvn clean verify     # reporte: target/site/serenity/index.html
-cd ejercicio2-api-karate   && mvn clean test       # reporte: target/karate-reports/karate-summary.html
+./ejercicio1-e2e-serenity/ejecutar.sh          # o: ejecutar.sh headless  (Windows: ejecutar.bat)
+./ejercicio2-api-karate/ejecutar.sh            # o: ejecutar.sh @signup
 ```
+
+GitHub Actions también ejecuta los dos ejercicios en cada push ([ver ejecuciones](https://github.com/marianoamaris/prueba-tecnica-demoblaze/actions)). Los reportes de cada ejecución se pueden descargar como artefactos.

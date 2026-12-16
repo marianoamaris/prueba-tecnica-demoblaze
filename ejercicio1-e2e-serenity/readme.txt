@@ -30,7 +30,13 @@ Flujo automatizado (src/test/resources/features/compra/compra_productos.feature)
        git clone https://github.com/marianoamaris/prueba-tecnica-demoblaze.git
        cd prueba-tecnica-demoblaze/ejercicio1-e2e-serenity
 
-  b) Ejecutar las pruebas y generar el reporte (con navegador visible):
+  b) OPCIÓN RÁPIDA - con el script incluido:
+       macOS / Linux:   ./ejecutar.sh             (navegador visible)
+                        ./ejecutar.sh headless    (sin interfaz)
+       Windows:         ejecutar.bat
+                        ejecutar.bat headless
+
+  c) O directamente con Maven (con navegador visible):
        mvn clean verify
 
      Sin interfaz gráfica (headless):
@@ -38,6 +44,10 @@ Flujo automatizado (src/test/resources/features/compra/compra_productos.feature)
 
      Solo los escenarios con un tag específico:
        mvn clean verify -Dcucumber.filter.tags="@compra"
+
+
+  d) Integración continua: el workflow .github/workflows/pruebas.yml ejecuta esta prueba en
+     GitHub Actions en cada push. El reporte queda como artefacto "reporte-serenity".
 
 
 3. REPORTES
