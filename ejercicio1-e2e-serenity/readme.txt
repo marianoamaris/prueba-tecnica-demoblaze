@@ -43,7 +43,7 @@ Flujo automatizado (src/test/resources/features/compra/compra_productos.feature)
 3. REPORTES
 -----------
   - Reporte generado por la ejecución:   target/site/serenity/index.html
-  - Reporte de una página:               target/site/serenity/serenity-summary.html
+  - Resumen en texto:                    target/site/serenity/summary.txt
   - Copia del reporte de la ejecución entregada (evidencia):  ../reportes/ejercicio1-serenity/index.html
 
   El reporte muestra cada paso del escenario con su captura de pantalla, los productos leídos del

@@ -1,0 +1,309 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.demoblaze:ejercicio2-api-karate >-----------------
+[INFO] Building Demoblaze - Pruebas API signup/login (Karate) 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ ejercicio2-api-karate ---
+[INFO] Deleting <repo>/ejercicio2-api-karate/target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ejercicio2-api-karate ---
+[INFO] skip non existing resourceDirectory <repo>/ejercicio2-api-karate/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ejercicio2-api-karate ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ejercicio2-api-karate ---
+[INFO] Copying 5 resources from src/test/java to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ejercicio2-api-karate ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ ejercicio2-api-karate ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running demoblaze.api.DemoblazeApiTest
+08:50:38.374 DEBUG c.i.karate.Suite - [config] classpath:karate-config.js
+08:50:38.379 DEBUG c.i.karate.Suite - waiting for 3 features to complete
+08:50:38.964 INFO  com.intuit.karate - >> lock acquired, begin callonce: read('classpath:demoblaze/api/helpers/crear-usuario.feature')
+08:50:39.156 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/signup
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 68
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429038981_533",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:39.701 DEBUG com.intuit.karate - response time in milliseconds: 541
+1 < 200
+1 < content-type: application/json
+1 < x-cloud-trace-context: 2189ac8311d0d69303eaa7aa2be95807
+1 < date: Wed, 16 Dec 2026 13:50:39 GMT
+1 < server: Google Frontend
+1 < Content-Length: 3
+""
+
+
+08:50:39.716 INFO  com.intuit.karate - << lock released, cached callonce: read('classpath:demoblaze/api/helpers/crear-usuario.feature')
+08:50:39.720 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/login
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 68
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429038981_533",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:40.135 DEBUG com.intuit.karate - response time in milliseconds: 415
+1 < 200
+1 < content-type: application/json
+1 < vary: Accept-Encoding
+1 < x-cloud-trace-context: 7328190cc4185cb0aa6be01e42d57cf7
+1 < date: Wed, 16 Dec 2026 13:50:40 GMT
+1 < server: Google Frontend
+1 < Transfer-Encoding: chunked
+"Auth_token: cWFfa2FyYXRlXzE3OTc0MjkwMzg5ODFfNTMzMTc5ODAyOQ=="
+
+
+08:50:40.203 INFO  com.intuit.karate - Token recibido: cWFfa2FyYXRlXzE3OTc0MjkwMzg5ODFfNTMzMTc5ODAyOQ== 
+08:50:40.215 DEBUG com.intuit.karate - write to file: target/evidencias/03-login-correcto.json
+08:50:40.231 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/login
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 72
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429038981_533",
+  "password": "T3RyYUNsYXZlOTk5"
+}
+
+
+08:50:41.651 DEBUG com.intuit.karate - response time in milliseconds: 1419
+1 < 200
+1 < content-type: application/json
+1 < vary: Accept-Encoding
+1 < x-cloud-trace-context: 45f46b83fd0d7d7dbd7ecc7fb243c287
+1 < date: Wed, 16 Dec 2026 13:50:41 GMT
+1 < server: Google Frontend
+1 < Transfer-Encoding: chunked
+{
+  "errorMessage": "Wrong password."
+}
+
+
+08:50:41.656 DEBUG com.intuit.karate - write to file: target/evidencias/04-login-password-incorrecto.json
+08:50:41.667 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/login
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 78
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "no_existe_qa_karate_1797429038981_533",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:42.072 DEBUG com.intuit.karate - response time in milliseconds: 404
+1 < 200
+1 < content-type: application/json
+1 < vary: Accept-Encoding
+1 < x-cloud-trace-context: 1a83893a40cb8298c25477cf9b1dea58
+1 < date: Wed, 16 Dec 2026 13:50:42 GMT
+1 < server: Google Frontend
+1 < Transfer-Encoding: chunked
+{
+  "errorMessage": "User does not exist."
+}
+
+
+08:50:42.078 DEBUG com.intuit.karate - write to file: target/evidencias/05-login-usuario-inexistente.json
+08:50:42.092 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/login
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 82
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "no_existe_qa_karate_1797429038981_533",
+  "password": "T3RyYUNsYXZlOTk5"
+}
+
+
+08:50:42.507 DEBUG com.intuit.karate - response time in milliseconds: 413
+1 < 200
+1 < content-type: application/json
+1 < vary: Accept-Encoding
+1 < x-cloud-trace-context: 75776fb45c1bf2e7eb04853e70cfcd52
+1 < date: Wed, 16 Dec 2026 13:50:42 GMT
+1 < server: Google Frontend
+1 < Transfer-Encoding: chunked
+{
+  "errorMessage": "User does not exist."
+}
+
+
+08:50:42.512 DEBUG com.intuit.karate - write to file: target/evidencias/06-login-usuario-y-password-incorrectos.json
+08:50:42.524 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/login
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 65
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429038981_533",
+  "password": "Clave123*"
+}
+
+
+08:50:44.269 DEBUG com.intuit.karate - response time in milliseconds: 1745
+1 < 200
+1 < content-type: application/json
+1 < vary: Accept-Encoding
+1 < x-cloud-trace-context: 39f40024f20d0040a9f8d27b4a780e75
+1 < date: Wed, 16 Dec 2026 13:50:43 GMT
+1 < server: Google Frontend
+1 < Transfer-Encoding: chunked
+{
+  "errorMessage": "Wrong password."
+}
+
+
+08:50:44.273 DEBUG com.intuit.karate - write to file: target/evidencias/07-login-password-sin-base64.json
+---------------------------------------------------------
+feature: classpath:demoblaze/api/login.feature
+scenarios:  5 | passed:  5 | failed:  0 | time: 5.2841
+---------------------------------------------------------
+
+08:50:44.663 INFO  c.i.karate.Suite - <<pass>> feature 1 of 3 (2 remaining) classpath:demoblaze/api/login.feature
+08:50:44.669 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/signup
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 68
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429044668_212",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:45.097 DEBUG com.intuit.karate - response time in milliseconds: 426
+1 < 200
+1 < content-type: application/json
+1 < x-cloud-trace-context: 158e596999783fab79a8b5a7b2c91768
+1 < date: Wed, 16 Dec 2026 13:50:45 GMT
+1 < server: Google Frontend
+1 < Content-Length: 3
+""
+
+
+08:50:45.102 DEBUG com.intuit.karate - write to file: target/evidencias/01-signup-usuario-nuevo.json
+08:50:45.111 DEBUG com.intuit.karate - request:
+1 > POST https://api.demoblaze.com/signup
+1 > Content-Type: application/json; charset=UTF-8
+1 > Content-Length: 68
+1 > Host: api.demoblaze.com
+1 > Connection: Keep-Alive
+1 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+1 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429045109_931",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:45.545 DEBUG com.intuit.karate - response time in milliseconds: 430
+1 < 200
+1 < content-type: application/json
+1 < x-cloud-trace-context: e873d6c0c2be0b762b314984c871af72
+1 < date: Wed, 16 Dec 2026 13:50:45 GMT
+1 < server: Google Frontend
+1 < Content-Length: 3
+""
+
+
+08:50:45.550 DEBUG com.intuit.karate - request:
+2 > POST https://api.demoblaze.com/signup
+2 > Content-Type: application/json; charset=UTF-8
+2 > Content-Length: 68
+2 > Host: api.demoblaze.com
+2 > Connection: Keep-Alive
+2 > User-Agent: Apache-HttpClient/4.5.14 (Java/17.0.21.1)
+2 > Accept-Encoding: gzip,deflate
+{
+  "username": "qa_karate_1797429045109_931",
+  "password": "Q2xhdmUxMjMq"
+}
+
+
+08:50:45.957 DEBUG com.intuit.karate - response time in milliseconds: 405
+2 < 200
+2 < content-type: application/json
+2 < vary: Accept-Encoding
+2 < x-cloud-trace-context: 4de6f66637147d75bd3cb98a969725ae
+2 < date: Wed, 16 Dec 2026 13:50:46 GMT
+2 < server: Google Frontend
+2 < Transfer-Encoding: chunked
+{
+  "errorMessage": "This user already exist."
+}
+
+
+08:50:45.961 DEBUG com.intuit.karate - write to file: target/evidencias/02-signup-usuario-existente.json
+---------------------------------------------------------
+feature: classpath:demoblaze/api/signup.feature
+scenarios:  2 | passed:  2 | failed:  0 | time: 1.2874
+---------------------------------------------------------
+
+08:50:46.027 INFO  c.i.karate.Suite - <<pass>> feature 2 of 3 (1 remaining) classpath:demoblaze/api/signup.feature
+Karate version: 1.5.2
+======================================================
+elapsed:   7.99 | threads:    1 | thread time: 6.57 
+features:     2 | skipped:    1 | efficiency: 0.82
+scenarios:    7 | passed:     7 | failed: 0
+======================================================
+
+HTML report: (paste into browser to view) | Karate version: 1.5.2
+file://<repo>/ejercicio2-api-karate/target/karate-reports/karate-summary.html
+===================================================================
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.247 s -- in demoblaze.api.DemoblazeApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.619 s
+[INFO] Finished at: 2026-12-16T08:50:46-05:00
+[INFO] ------------------------------------------------------------------------

@@ -10,13 +10,13 @@ El password viaja codificado en Base64 porque así lo hace el frontend (btoa) an
 
 SALIDAS CAPTURADAS
 ------------------
-[PENDIENTE: confirmar con la ejecución de Karate; esto es lo observado en la exploración manual]
+Resultado de la ejecución (16/12/2026): 7 escenarios, 7 aprobados, 0 fallidos (~8 s).
 
  # | Caso                                  | HTTP | Respuesta
 ---+---------------------------------------+------+------------------------------------------------
- 1 | Signup - usuario nuevo                | 200  | ""   (string vacío)
+ 1 | Signup - usuario nuevo                | 200  | ""   (texto: dos comillas + salto de línea)
  2 | Signup - usuario ya existente         | 200  | {"errorMessage":"This user already exist."}
- 3 | Login - usuario y password correctos  | 200  | "Auth_token: <token>"
+ 3 | Login - usuario y password correctos  | 200  | "Auth_token: <token>"   (texto con comillas)
  4 | Login - password incorrecto           | 200  | {"errorMessage":"Wrong password."}
  5 | Login - usuario inexistente           | 200  | {"errorMessage":"User does not exist."}
  6 | Login - usuario y password incorrectos| 200  | {"errorMessage":"User does not exist."}
@@ -57,7 +57,12 @@ HALLAZGOS
    texto plano (sin Base64) responde "Wrong password.". Cualquier cliente debe replicar
    exactamente la codificación del frontend.
 
-[PENDIENTE: validaciones adicionales que aparezcan en la ejecución]
+7. [DEFECTO] Content-Type que no corresponde con el cuerpo.
+   Las respuestas exitosas declaran "Content-Type: application/json", pero el cuerpo es un texto
+   entre comillas terminado en salto de línea ("\"\"\n" y "\"Auth_token: ...\"\n"). Karate no lo
+   interpreta como JSON y lo deja como texto, así que la prueba compara el cuerpo después de
+   hacerle trim(). Un cliente que haga JSON.parse estricto puede recibir algo distinto de lo que
+   espera.
 
 
 DECISIONES TÉCNICAS
@@ -73,4 +78,15 @@ DECISIONES TÉCNICAS
 
 CONCLUSIÓN
 ----------
-[PENDIENTE]
+Los dos servicios cumplen la funcionalidad básica: registran usuarios nuevos, rechazan
+duplicados, autentican con credenciales correctas y rechazan las incorrectas. Los 7 casos
+automatizados pasan.
+
+El contrato de la API, en cambio, tiene problemas de diseño y de seguridad:
+  - siempre responde 200;
+  - el formato del cuerpo es inconsistente y no coincide con el Content-Type;
+  - el token es predecible;
+  - los mensajes permiten saber qué usuarios existen.
+
+Por eso las pruebas tienen que validar el cuerpo de la respuesta y no pueden confiar en el código
+HTTP. Antes de usar esta API en producción se recomienda corregir los hallazgos 1 a 4.

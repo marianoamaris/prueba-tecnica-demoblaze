@@ -1,0 +1,1 @@
+{"caso":"Login - credenciales correctas","endpoint":"POST /login","entrada":{"username":"qa_karate_1797429038981_533","password":"Q2xhdmUxMjMq"},"status":200,"salida":"\"Auth_token: cWFfa2FyYXRlXzE3OTc0MjkwMzg5ODFfNTMzMTc5ODAyOQ==\"\n"}

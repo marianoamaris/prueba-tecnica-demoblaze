@@ -1,0 +1,1 @@
+{"caso":"Signup - usuario nuevo","endpoint":"POST /signup","entrada":{"username":"qa_karate_1797429044668_212","password":"Q2xhdmUxMjMq"},"status":200,"salida":"\"\"\n"}

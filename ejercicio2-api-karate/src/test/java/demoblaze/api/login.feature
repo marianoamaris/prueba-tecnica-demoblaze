@@ -17,8 +17,9 @@ Feature: Servicio de autenticación (login) de Demoblaze
     And request entrada
     When method post
     Then status 200
-    And match response == '#regex Auth_token: \\S+'
-    * def token = response.replace('Auth_token: ', '')
+    * def cuerpo = response.trim()
+    And match cuerpo == '#regex "Auth_token: \\S+"'
+    * def token = cuerpo.replace(/"/g, '').replace('Auth_token: ', '')
     * karate.log('Token recibido:', token)
     * karate.write({ caso: 'Login - credenciales correctas', endpoint: 'POST /login', entrada: entrada, status: responseStatus, salida: response }, 'evidencias/03-login-correcto.json')
 

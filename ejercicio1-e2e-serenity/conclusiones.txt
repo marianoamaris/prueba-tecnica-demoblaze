@@ -3,14 +3,33 @@ EJERCICIO 1 - CONCLUSIONES Y HALLAZGOS
 
 RESULTADO DE LA EJECUCIÓN
 -------------------------
-[PENDIENTE: completar con el resultado de mvn clean verify]
+Ejecución del 16/12/2026 con mvn clean verify (Chrome headless):
+  1 escenario, 9 pasos, 1 aprobado, 0 fallidos. Duración de la prueba: ~25 s.
+
+  ✔ Dado que el cliente abre la tienda Demoblaze
+  ✔ Cuando agrega los siguientes productos al carrito (Samsung galaxy s6, Nokia lumia 1520)
+  ✔ Y visualiza el carrito
+  ✔ Entonces el carrito contiene los productos agregados con su precio
+  ✔ Y el total del carrito es la suma de los precios
+  ✔ Cuando completa el formulario de compra con los datos
+  ✔ Y finaliza la compra
+  ✔ Entonces ve el mensaje de confirmación "Thank you for your purchase!"
+  ✔ Y el comprobante muestra el monto total, la tarjeta y el nombre ingresados
+
+  Datos capturados en el reporte:
+    Carrito:     {Nokia lumia 1520=820, Samsung galaxy s6=360}, total 1180
+    Comprobante: {Id=4824343, Amount=1180 USD, Card Number=4111111111111111,
+                  Name=Juan Perez, Date=16/11/2026}
+
+  Evidencia: reportes/ejercicio1-serenity/index.html (incluye capturas de cada paso).
 
 
 HALLAZGOS SOBRE LA APLICACIÓN (DEMOBLAZE)
 -----------------------------------------
 1. [DEFECTO] Fecha incorrecta en el comprobante de compra.
    La confirmación muestra la fecha con el mes corrido uno hacia atrás.
-   Ejecución del 16/12/2026 -> el comprobante dice "Date: 16/11/2026".
+   Ejecución del 16/12/2026 -> el comprobante dice "Date: 16/11/2026" (se ve tanto en la
+   prueba manual como en la automatizada).
    Causa probable: el frontend usa Date.getMonth() de JavaScript, que cuenta los meses desde 0,
    sin sumarle 1. Severidad: media (dato incorrecto en un documento que ve el cliente).
 
@@ -57,4 +76,16 @@ DECISIONES TÉCNICAS
 
 CONCLUSIÓN
 ----------
-[PENDIENTE]
+El flujo de compra funciona de punta a punta: se agregan los productos, el carrito muestra los
+productos, precios y total correctos, la compra se finaliza y el comprobante tiene el monto, la
+tarjeta y el nombre correctos.
+
+Se encontraron dos defectos que no bloquean el flujo pero sí afectan la calidad:
+  - la fecha del comprobante sale con el mes errado;
+  - el formulario de pago no valida los datos.
+Ninguno de los dos hace fallar esta prueba, porque el alcance pedido es el camino feliz. Se dejan
+documentados para crear casos negativos más adelante.
+
+La prueba es estable porque se sincroniza con esperas explícitas (alertas asíncronas y carga AJAX
+del carrito). Además, el patrón Screenplay deja reutilizables las tareas (AgregarAlCarrito,
+IrAlCarrito, ...) para escribir nuevos escenarios sin duplicar código.

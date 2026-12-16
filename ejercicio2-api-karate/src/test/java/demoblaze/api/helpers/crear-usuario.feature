@@ -10,4 +10,5 @@ Feature: Helper - crea un usuario nuevo y lo devuelve
     And request { username: '#(usuarioCreado)', password: '#(passwordCreado)' }
     When method post
     Then status 200
-    And match response == ''
+    * def cuerpo = response.trim()
+    And match cuerpo == '""'

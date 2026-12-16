@@ -1,0 +1,1 @@
+{"caso":"Signup - usuario existente","endpoint":"POST /signup","entrada":{"username":"qa_karate_1797429045109_931","password":"Q2xhdmUxMjMq"},"status":200,"salida":{"errorMessage":"This user already exist."}}

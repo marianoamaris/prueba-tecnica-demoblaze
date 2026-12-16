@@ -16,7 +16,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME,
-        value = "io.cucumber.core.plugin.SerenityReporterParallel,pretty")
+        value = "net.serenitybdd.cucumber.core.plugin.SerenityReporterParallel,pretty")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.demoblaze.e2e.stepdefinitions")
 public class CucumberTestSuite {
 }

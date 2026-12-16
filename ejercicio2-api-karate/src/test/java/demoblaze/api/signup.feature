@@ -15,7 +15,8 @@ Feature: Servicio de registro (signup) de Demoblaze
     And request entrada
     When method post
     Then status 200
-    And match response == ''
+    * def cuerpo = response.trim()
+    And match cuerpo == '""'
     * karate.write({ caso: 'Signup - usuario nuevo', endpoint: 'POST /signup', entrada: entrada, status: responseStatus, salida: response }, 'evidencias/01-signup-usuario-nuevo.json')
 
   @signup-existente
@@ -25,7 +26,8 @@ Feature: Servicio de registro (signup) de Demoblaze
     And request entrada
     When method post
     Then status 200
-    And match response == ''
+    * def cuerpo = response.trim()
+    And match cuerpo == '""'
 
     # Segundo registro con el mismo username
     Given path 'signup'

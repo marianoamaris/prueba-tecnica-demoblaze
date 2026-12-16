@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"demoblaze/api/login[1:14]","start":1797429038847,"end":1797429040214,"title":"demoblaze/api/login[1:14] 08:50:38.847-08:50:40.214 Usuario y password correctos"},{"id":2,"group":1,"content":"demoblaze/api/login[2.1:40]","start":1797429040219,"end":1797429041656,"title":"demoblaze/api/login[2.1:40] 08:50:40.219-08:50:41.656 Usuario y password incorrectos - password incorrecto"},{"id":3,"group":1,"content":"demoblaze/api/login[2.2:41]","start":1797429041662,"end":1797429042078,"title":"demoblaze/api/login[2.2:41] 08:50:41.662-08:50:42.078 Usuario y password incorrectos - usuario inexistente"},{"id":4,"group":1,"content":"demoblaze/api/login[2.3:42]","start":1797429042084,"end":1797429042511,"title":"demoblaze/api/login[2.3:42] 08:50:42.084-08:50:42.511 Usuario y password incorrectos - usuario y password incorrectos"},{"id":5,"group":1,"content":"demoblaze/api/login[2.4:43]","start":1797429042518,"end":1797429044273,"title":"demoblaze/api/login[2.4:43] 08:50:42.518-08:50:44.273 Usuario y password incorrectos - password correcto sin Base64"},{"id":6,"group":1,"content":"demoblaze/api/signup[1:13]","start":1797429044665,"end":1797429045102,"title":"demoblaze/api/signup[1:13] 08:50:44.665-08:50:45.102 Crear un nuevo usuario"},{"id":7,"group":1,"content":"demoblaze/api/signup[2:23]","start":1797429045107,"end":1797429045961,"title":"demoblaze/api/signup[2:23] 08:50:45.107-08:50:45.961 Intentar crear un usuario ya existente"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

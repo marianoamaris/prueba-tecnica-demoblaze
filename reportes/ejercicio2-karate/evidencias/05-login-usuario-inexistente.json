@@ -1,0 +1,1 @@
+{"caso":"Login - usuario inexistente","endpoint":"POST /login","entrada":{"username":"no_existe_qa_karate_1797429038981_533","password":"Q2xhdmUxMjMq"},"status":200,"salida":{"errorMessage":"User does not exist."}}
