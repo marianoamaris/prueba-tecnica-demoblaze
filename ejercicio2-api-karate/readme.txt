@@ -32,7 +32,8 @@ Casos automatizados:
 
 2. EJECUCIÓN
 ------------
-  a) Entrar a la carpeta del ejercicio:
+  a) Clonar el repositorio y entrar a la carpeta del ejercicio:
+       git clone https://github.com/marianoamaris/prueba-tecnica-demoblaze.git
        cd prueba-tecnica-demoblaze/ejercicio2-api-karate
 
   b) Ejecutar todos los casos:

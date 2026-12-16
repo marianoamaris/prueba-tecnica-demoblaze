@@ -27,7 +27,7 @@ Flujo automatizado (src/test/resources/features/compra/compra_productos.feature)
 2. EJECUCIÓN
 ------------
   a) Clonar el repositorio y entrar a la carpeta del ejercicio:
-       git clone <url-del-repositorio>
+       git clone https://github.com/marianoamaris/prueba-tecnica-demoblaze.git
        cd prueba-tecnica-demoblaze/ejercicio1-e2e-serenity
 
   b) Ejecutar las pruebas y generar el reporte (con navegador visible):
